@@ -25,6 +25,10 @@
      légales (<main data-numero-fixe>). Le 06 71 69 75 78 (menuiserie) n'est jamais touché. Sans annonce : rien ne
      change. Test : ajouter #google-wcc-debug à l'URL.
    - CLE et DUREE_MS sont aussi dans _outils/tete-gtm.mjs : les changer aux deux endroits.
+   - Microsoft Clarity (2026-11-23, EDR 26) : balise GTM sur toutes les pages, même sans accord ; Clarity lit le mode
+     consentement de Google (analytics_storage refusé = collecte sans cookie). Ajout d'une finalité → CLE passée en
+     « -2 » pour redemander leur choix aux visiteurs qui avaient accepté avant Clarity. Retrait : _clck, _clsk effacés
+     avec les cookies Google.
    Conteneur (2026-10-28) : balise Google Ads, Conversion Linker, balise Google GA4, conversion Google Ads « Tel »
    (déclencheur : liens tel: sauf 671697578, donc aussi le numéro de transfert).
    Classes Tailwind : ce fichier est dans les globs `content` de tailwind.config.js (recompiler après modification).
@@ -33,7 +37,7 @@
     'use strict';
 
     var POLITIQUE = '/cookies';
-    var CLE = 'consentement-cookies-jhd';
+    var CLE = 'consentement-cookies-jhd-2';
     var DUREE_MS = 182 * 24 * 60 * 60 * 1000; // 6 mois
     var REFUSE = { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' };
     // Mesure seulement, pas de publicité personnalisée ni de remarketing (Valentin, 2026-10-28) : ad_personalization reste refusé.
@@ -59,7 +63,7 @@
 
     function supprimerCookiesGoogle() {
         var noms = document.cookie.split(';').map(function (c) { return c.split('=')[0].trim(); })
-            .filter(function (n) { return n === '_ga' || n.indexOf('_ga_') === 0 || n === '_gid' || n.indexOf('_gcl_') === 0; });
+            .filter(function (n) { return n === '_ga' || n.indexOf('_ga_') === 0 || n === '_gid' || n.indexOf('_gcl_') === 0 || n === '_clck' || n === '_clsk'; });
         var hote = window.location.hostname;
         var domaines = ['', hote, '.' + hote, '.' + hote.split('.').slice(-2).join('.')];
         noms.forEach(function (nom) {
@@ -83,7 +87,7 @@
         div.innerHTML =
             '<div class="flex-1 min-w-0">' +
                 '<p class="font-heading font-bold text-forest text-sm md:text-base mb-1">Cookies et mesure d’audience</p>' +
-                '<p class="text-xs md:text-sm leading-relaxed">Avec votre accord, des cookies de Google (Analytics et Google Ads) mesurent la fréquentation du site et l’efficacité de nos annonces. Refuser est sans conséquence sur votre navigation. <a href="' + POLITIQUE + '" class="underline font-semibold text-forest hover:text-forest-light">Détail et vos droits</a></p>' +
+                '<p class="text-xs md:text-sm leading-relaxed">Avec votre accord, des cookies de Google (Analytics et Google Ads) et de Microsoft Clarity mesurent la fréquentation du site, la façon dont ses pages sont utilisées et l’efficacité de nos annonces. Refuser est sans conséquence sur votre navigation. <a href="' + POLITIQUE + '" class="underline font-semibold text-forest hover:text-forest-light">Détail et vos droits</a></p>' +
                 '<p data-consentement="etat" class="text-xs text-gray-600 mt-2" hidden></p>' +
             '</div>' +
             '<div class="flex gap-3 shrink-0">' +
