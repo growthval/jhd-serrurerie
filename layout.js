@@ -12,7 +12,8 @@
 
     /* ---- PHONE: menuiserie number (Jonathan Roger) on the menuiserie pages, serrurerie number (Dylan Glorian) everywhere else ---- */
     var MENUISERIE = ['/menuiserie-la-rochelle', '/porte-entree-la-rochelle', '/pergola-bioclimatique-la-rochelle', '/portail-cloture-la-rochelle'];
-    var TEL = MENUISERIE.indexOf(cur) !== -1
+    var EST_MENUISERIE = MENUISERIE.indexOf(cur) !== -1;
+    var TEL = EST_MENUISERIE
         ? { affiche: '06 71 69 75 78', href: 'tel:+33671697578', aria: 'Appeler JHD Menuiserie au 06 71 69 75 78', accroche: 'Portes d\'entrée, pergolas, portails et clôtures à La Rochelle et sur l\'île de Ré.', badge: '<span class="text-xs font-bold uppercase tracking-wider text-white">Menuiserie</span>' }
         : { affiche: '06 20 82 07 88', href: 'tel:0620820788', aria: 'Appeler JHD Serrurerie au 06 20 82 07 88', accroche: 'Votre serrurier de confiance en Charente-Maritime. Dépannage urgence 24h/24, 7j/7.', badge: '<svg class="w-4 h-4 text-cta" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-1 16l-4-4 1.41-1.41L11 14.17l6.59-6.59L19 9l-8 8z"/></svg>' + '<span class="text-xs font-bold uppercase tracking-wider text-white">Agréé Assurances</span>' };
 
@@ -78,6 +79,48 @@
     }
 
     /* ---- FOOTER ---- */
+    /* Deux dernières colonnes du pied : zones et horaires du dépannage, ou zone et devis sur les pages menuiserie
+       (Valentin, 22/12/2026 : pas de « 24h/24 » ni « Disponible maintenant » en menuiserie ; horaires non fournis). */
+    var COLONNES_SERRURERIE =
+        '<div>' +
+            '<h4 class="font-heading text-sm font-bold uppercase tracking-wider mb-4 text-white/70">Zones d\'intervention</h4>' +
+            '<ul class="space-y-2.5">' +
+                '<li><a href="/la-rochelle" class="text-white/50 hover:text-white text-sm transition-colors">La Rochelle (17)</a></li>' +
+                '<li><a href="/ile-de-re" class="text-white/50 hover:text-white text-sm transition-colors">\u00cele de R\u00e9 (17)</a></li>' +
+                '<li><a href="/niort" class="text-white/50 hover:text-white text-sm transition-colors">Niort (79)</a></li>' +
+                '<li><a href="/poitiers" class="text-white/50 hover:text-white text-sm transition-colors">Poitiers (86)</a></li>' +
+            '</ul>' +
+        '</div>' +
+        '<div>' +
+            '<h4 class="font-heading text-sm font-bold uppercase tracking-wider mb-4 text-white/70">Horaires</h4>' +
+            '<ul class="space-y-2.5">' +
+                '<li><span class="text-white/50 text-sm">Lundi - Dimanche</span></li>' +
+                '<li><span class="text-white font-semibold text-sm">24h/24 - 7j/7</span></li>' +
+                '<li><span class="text-white/50 text-sm">Jours f\u00e9ri\u00e9s\u00a0: Disponible</span></li>' +
+            '</ul>' +
+            '<div class="mt-6 flex items-center gap-2 bg-white/5 rounded-xl px-4 py-3">' +
+                '<span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>' +
+                '<span class="text-white/70 text-xs font-medium">Disponible maintenant</span>' +
+            '</div>' +
+        '</div>';
+    var COLONNES_MENUISERIE =
+        '<div>' +
+            '<h4 class="font-heading text-sm font-bold uppercase tracking-wider mb-4 text-white/70">Zone menuiserie</h4>' +
+            '<ul class="space-y-2.5">' +
+                '<li><span class="text-white/70 text-sm">La Rochelle et 30\u00a0km autour</span></li>' +
+                '<li><span class="text-white/70 text-sm">\u00cele de R\u00e9</span></li>' +
+                '<li><span class="text-white/70 text-sm">\u00cele d\'Ol\u00e9ron</span></li>' +
+            '</ul>' +
+        '</div>' +
+        '<div>' +
+            '<h4 class="font-heading text-sm font-bold uppercase tracking-wider mb-4 text-white/70">Votre devis</h4>' +
+            '<ul class="space-y-2.5">' +
+                '<li><span class="text-white font-semibold text-sm">Gratuit, en une semaine environ</span></li>' +
+                '<li><span class="text-white/70 text-sm">Rappel le jour m\u00eame ou le lendemain</span></li>' +
+                '<li><a href="#devis" id="cta-devis-footer" class="text-white/70 hover:text-white text-sm transition-colors underline underline-offset-2">Demander un devis</a></li>' +
+            '</ul>' +
+        '</div>';
+
     var footerEl = document.getElementById('site-footer');
     if (footerEl) {
         // pb-32 sous md : la barre d'appel fixe (shared.js, md:hidden) recouvrait la dernière ligne des liens légaux.
@@ -107,27 +150,7 @@
                             '<li><a href="/contact" class="text-white/50 hover:text-white text-sm transition-colors">Contact</a></li>' +
                         '</ul>' +
                     '</div>' +
-                    '<div>' +
-                        '<h4 class="font-heading text-sm font-bold uppercase tracking-wider mb-4 text-white/70">Zones d\'intervention</h4>' +
-                        '<ul class="space-y-2.5">' +
-                            '<li><a href="/la-rochelle" class="text-white/50 hover:text-white text-sm transition-colors">La Rochelle (17)</a></li>' +
-                            '<li><a href="/ile-de-re" class="text-white/50 hover:text-white text-sm transition-colors">\u00cele de R\u00e9 (17)</a></li>' +
-                            '<li><a href="/niort" class="text-white/50 hover:text-white text-sm transition-colors">Niort (79)</a></li>' +
-                            '<li><a href="/poitiers" class="text-white/50 hover:text-white text-sm transition-colors">Poitiers (86)</a></li>' +
-                        '</ul>' +
-                    '</div>' +
-                    '<div>' +
-                        '<h4 class="font-heading text-sm font-bold uppercase tracking-wider mb-4 text-white/70">Horaires</h4>' +
-                        '<ul class="space-y-2.5">' +
-                            '<li><span class="text-white/50 text-sm">Lundi - Dimanche</span></li>' +
-                            '<li><span class="text-white font-semibold text-sm">24h/24 - 7j/7</span></li>' +
-                            '<li><span class="text-white/50 text-sm">Jours f\u00e9ri\u00e9s\u00a0: Disponible</span></li>' +
-                        '</ul>' +
-                        '<div class="mt-6 flex items-center gap-2 bg-white/5 rounded-xl px-4 py-3">' +
-                            '<span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>' +
-                            '<span class="text-white/70 text-xs font-medium">Disponible maintenant</span>' +
-                        '</div>' +
-                    '</div>' +
+                    (EST_MENUISERIE ? COLONNES_MENUISERIE : COLONNES_SERRURERIE) +
                 '</div>' +
                 '<div class="border-t border-white/10 pt-6 flex flex-col md:flex-row items-center justify-between gap-3 text-center">' +
                     '<p class="text-white/60 text-xs">&copy; ' + new Date().getFullYear() + ' JHD Serrurerie \u2014 SIRET 992\u00a0734\u00a0632\u00a000019</p>' +
