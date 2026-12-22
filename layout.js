@@ -10,8 +10,9 @@
 
     var cur = window.location.pathname.replace(/\/$/, '') || '/';
 
-    /* ---- PHONE: menuiserie number (Jonathan Roger) on its page, serrurerie number (Dylan Glorian) everywhere else ---- */
-    var TEL = cur === '/menuiserie-la-rochelle'
+    /* ---- PHONE: menuiserie number (Jonathan Roger) on the menuiserie pages, serrurerie number (Dylan Glorian) everywhere else ---- */
+    var MENUISERIE = ['/menuiserie-la-rochelle', '/porte-entree-la-rochelle', '/pergola-bioclimatique-la-rochelle', '/portail-cloture-la-rochelle'];
+    var TEL = MENUISERIE.indexOf(cur) !== -1
         ? { affiche: '06 71 69 75 78', href: 'tel:+33671697578', aria: 'Appeler JHD Menuiserie au 06 71 69 75 78', accroche: 'Portes d\'entrée, pergolas, portails et clôtures à La Rochelle et sur l\'île de Ré.', badge: '<span class="text-xs font-bold uppercase tracking-wider text-white">Menuiserie</span>' }
         : { affiche: '06 20 82 07 88', href: 'tel:0620820788', aria: 'Appeler JHD Serrurerie au 06 20 82 07 88', accroche: 'Votre serrurier de confiance en Charente-Maritime. Dépannage urgence 24h/24, 7j/7.', badge: '<svg class="w-4 h-4 text-cta" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-1 16l-4-4 1.41-1.41L11 14.17l6.59-6.59L19 9l-8 8z"/></svg>' + '<span class="text-xs font-bold uppercase tracking-wider text-white">Agréé Assurances</span>' };
 
